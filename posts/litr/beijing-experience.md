@@ -60,51 +60,7 @@ status: tbc
     grid-column: 2;
   }
 }
-
-[aria-current="true"] {
-  color: var(--color-one-front);
-}
-
-[aria-selected="true"] {
-  color: var(--color-two-front);
-}
 </style>
-
-<script>
-document.addEventListener("waypoint:select", (event) => {
-  const { data, targetElement } = event.detail;
-  if (targetElement) {
-    targetElement.ariaCurrent = "true";
-    document.querySelectorAll(`#${targetElement.id} ~ details`).forEach((el) => {
-      el.open = true;
-    });
-    document.querySelectorAll("[aria-current]").forEach((el) => {
-      if (el !== targetElement) {
-        el.removeAttribute("aria-current");
-      }
-    });
-  }
-});
-
-document.addEventListener("waypoint:focus", (event) => {
-  const { data, targetElement } = event.detail;
-  if (targetElement) {
-    targetElement.ariaSelected = "true";
-    document.querySelectorAll("[aria-selected]").forEach((el) => {
-      if (el !== targetElement) {
-        el.removeAttribute("aria-selected");
-      }
-    });
-  }
-});
-
-document.addEventListener("waypoint:unfocus", (event) => {
-  const { data, targetElement } = event.detail;
-  if (targetElement) {
-    targetElement.removeAttribute("aria-selected");
-  }
-});
-</script>
 
 <component is="medialinks">
 title: 北京北京
@@ -517,8 +473,8 @@ lng: 116.334266
 #### 安妮
 
 ```yaml
-lat: 39.912888
-lng: 116.333891
+lat: 39.9918045 
+lng: 116.3304099
 ```
 
 :::details[意大利菜]
