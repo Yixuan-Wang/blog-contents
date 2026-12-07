@@ -15,7 +15,7 @@ lang: zh-Hans
 
 ## Too Good to be Bad
 
-2024 年 10 月的时候写过[一篇博文吐槽 Cursor](are-we-cursor-yet)，彼时 Claude Code 尚未发布。这两年大语言模型在编程上突飞猛进日新月异，甚至[连 Cursor 都没了](https://grok.com/news/cursor-is-now-grok-build)！基于大语言模型的[智能体循环](-agentic loop)已经固定为[思考](-think)、[执行](-act)、[观察](-observe)、[循环](-loop)的[范式](https://arxiv.org/abs/2210.03629)，博文里许下的愿望早已变成现实——
+2024 年 10 月的时候写过[一篇博文吐槽 Cursor](are-we-cursor-yet)，彼时 Claude Code 尚未发布。这两年大语言模型在编程上突飞猛进日新月异，甚至[连 Cursor 都没了](https://grok.com/news/cursor-is-now-grok-build)！基于大语言模型的[智能体循环](-agentic&nbsp;loop)已经固定为[思考](-think)、[执行](-act)、[观察](-observe)、[循环](-loop)的[范式](https://arxiv.org/abs/2210.03629)，博文里许下的愿望早已变成现实——
 
 > 一个好的 AI 辅助代码编辑系统应该是无感的，作为程序员：
 >
@@ -65,7 +65,7 @@ lang: zh-Hans
 
 此外，模型纯靠思维链未必能正确推断出复杂的状态——每个命令有什么副作用，模型在训练期间并不一定充分掌握。比如 Git 工作区状态，假设某文件不在分支甲上，但已经在分支乙上，如果模型先读到分支甲上新增了该文件，会话中切换到了分支乙，它可能误以为该文件还在 unstaged 状态，或者执行 `git status` 以后误以为文件消失了。
 
-最简单的解决方案是用户手动提醒模型某个状态有所更新，比如网络连接、容器、任务、Git 工作区，等等。待流程稳定后，可以配置[生命周期钩子](-lifecycle hooks)提请智能体框架向模型自动推送状态。
+最简单的解决方案是用户手动提醒模型某个状态有所更新，比如网络连接、容器、任务、Git 工作区，等等。待流程稳定后，可以配置[生命周期钩子](-lifecycle&nbsp;hooks)提请智能体框架向模型自动推送状态。
 
 ## 过拟合
 
@@ -75,7 +75,7 @@ lang: zh-Hans
 
 ## 过度验证
 
-有[过度思考](-overthink)，同样也有[过度验证](-over verification)。工具调用不足，模型对环境状态就没有准确的认知；工具调用过多，一般不会造成智能体犯错，只是白白浪费时间和上下文，但也可能导致模型被无关或过时细节带偏。GPT 系列模型调用无关工具的问题比较严重，比如不分青红皂白地检查 Git 或者生成哈希。我们听说过 GPT 由于哈希不匹配而自行中断任务的例子。而 Claude Opus 4.8, 5 和 5.5 的问题主要集中在搜索阅读不相关的代码，或者拒绝相信用户提供的指示、数据，坚持自行计算验证。Anthropic 推荐的解决方案是[从提示词中删去“验证”相关的指示](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification)并且调低思考强度。
+有[过度思考](-overthink)，同样也有[过度验证](-over-verification)。工具调用不足，模型对环境状态就没有准确的认知；工具调用过多，一般不会造成智能体犯错，只是白白浪费时间和上下文，但也可能导致模型被无关或过时细节带偏。GPT 系列模型调用无关工具的问题比较严重，比如不分青红皂白地检查 Git 或者生成哈希。我们听说过 GPT 由于哈希不匹配而自行中断任务的例子。而 Claude Opus 4.8, 5 和 5.5 的问题主要集中在搜索阅读不相关的代码，或者拒绝相信用户提供的指示、数据，坚持自行计算验证。Anthropic 推荐的解决方案是[从提示词中删去“验证”相关的指示](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5#task-scope-and-over-verification)并且调低思考强度。
 
 直接向模型强调某信息的真实性，也能临时缓解这个问题。特别注意到，如果向模型表示某信息来自用户，模型似乎更愿意置信。
 
